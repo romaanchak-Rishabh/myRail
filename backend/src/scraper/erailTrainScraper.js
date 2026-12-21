@@ -1,7 +1,18 @@
 import { chromium } from "playwright";
 import erailParser from "../parser/erailParser.js";
 
-const erailTrainScraper = async (trainNumber) => {
+const formatErailDate = (date) => {
+    const [year, month, day] = date.split("-");
+
+    const monthNames = [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+    ];
+
+    return `${day}-${monthNames[Number(month) - 1]}-${year}`;
+};
+
+const erailTrainScraper = async (trainNumber, journeyDate) => {
     const browser = await chromium.launch({
         headless: true
     });
@@ -9,22 +20,29 @@ const erailTrainScraper = async (trainNumber) => {
     try {
         const page = await browser.newPage();
 
+        const erailDate = formatErailDate(journeyDate);
+
         await page.goto(
-            `https://erail.in/train-running-status/${trainNumber}`,
+            `https://erail.in/train-running-status/${trainNumber}?date=${erailDate}`,
             {
                 waitUntil: "networkidle",
                 timeout: 30000
             }
         );
 
+        await page.waitForSelector(".ls-route", {
+            timeout: 15000
+        });
+
         const title = await page.title();
 
-        const stations = await erailParser(page);
+        const result = await erailParser(page);
 
         return {
             title,
             trainNumber,
-            stations
+            journeyDate,
+            ...result
         };
     } finally {
         await browser.close();
