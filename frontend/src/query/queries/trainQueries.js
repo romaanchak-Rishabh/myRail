@@ -1,17 +1,19 @@
 import trainApi from "../../api/trainApi";
 
 export const trainKeys = {
-    all: ['trains'],
+    all: ["trains"],
 
-    detail: (trainNumber) => [
+    detail: (trainNumber, journeyDate) => [
         ...trainKeys.all,
-        'detail',
+        "detail",
         trainNumber,
-    ],
-}
+        journeyDate
+    ]
+};
 
-export const trainQueryOptions = (trainNumber) => ({
-    queryKey: trainKeys.detail(trainNumber),
-    queryFn: () => trainApi(trainNumber),
+export const trainQueryOptions = (trainNumber, journeyDate) => ({
+    queryKey: trainKeys.detail(trainNumber, journeyDate),
+    queryFn: () => trainApi(trainNumber, journeyDate),
     staleTime: 30 * 1000,
-})
+    enabled: Boolean(trainNumber && journeyDate)
+});
