@@ -1,18 +1,29 @@
 const THEME_KEY = 'myrail-theme'
 
 export const getInitialTheme = () => {
-    const savedTheme = localStorage.getItem(THEME_KEY)
+    if (typeof window === 'undefined') return 'dark'
 
-    if (savedTheme) {
-        return savedTheme
+    try {
+        const savedTheme = localStorage.getItem(THEME_KEY)
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+            return savedTheme
+        }
+    } catch {
+        // Ignore storage errors
     }
 
-    return 'dark'
+    return window.matchMedia('(prefers-color-scheme: light)').matches
+        ? 'light'
+        : 'dark'
 }
 
 export const applyTheme = (theme) => {
     document.documentElement.setAttribute('data-theme', theme)
-    localStorage.setItem(THEME_KEY, theme)
+    try {
+        localStorage.setItem(THEME_KEY, theme)
+    } catch {
+        // Ignore storage errors
+    }
 }
 
 export const toggleTheme = (currentTheme) => {

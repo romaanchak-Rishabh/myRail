@@ -1,0 +1,143 @@
+.mr-topbar-shell {
+    position: relative;
+    z-index: 40;
+    background: transparent;
+}
+
+.mr-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    padding-block: 14px;
+}
+
+.mr-topbar__nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+}
+
+.mr-topbar__theme-icon {
+    display: grid;
+    place-items: center;
+    animation: mr-icon-swap 200ms var(--out) both;
+}
+
+@keyframes mr-icon-swap {
+    from {
+        opacity: 0;
+        transform: rotate(-28deg) scale(0.84);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+.mr-topbar__avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--sign);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    font: 750 13px/1 var(--f);
+    flex: none;
+}
+
+.mr-topbar__avatar--img {
+    object-fit: cover;
+}
+
+.mr-topbar__name {
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mr-topbar__account {
+    padding-inline: 14px;
+}
+
+@media (max-width: 520px) {
+    .mr-topbar__lbl {
+        display: none;
+    }
+
+    .mr-topbar__ticket,
+    .mr-topbar__account {
+        width: 44px;
+        padding: 0;
+    }
+}
+
+/* Account popover menu */
+.mr-account-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    width: 256px;
+    background: var(--raise);
+    border: 1px solid var(--line);
+    border-radius: var(--r-l);
+    padding: 6px;
+    z-index: 50;
+    box-shadow: var(--shadow);
+    transform-origin: top right;
+    animation: mr-menu-drop 160ms var(--out);
+}
+
+@keyframes mr-menu-drop {
+    from {
+        opacity: 0;
+        transform: scale(0.97) translateY(-4px);
+    }
+}
+
+.mr-account-menu__note {
+    margin: 0;
+    padding: 8px 12px;
+    color: var(--mute);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.mr-account-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--r);
+    background: transparent;
+    color: var(--fg);
+    font: 600 15px/1.2 var(--f);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 160ms var(--out);
+}
+
+@media (hover: hover) {
+    .mr-account-menu__item:hover {
+        background: var(--raise2);
+    }
+}
+
+.mr-account-menu__item:focus-visible {
+    background: var(--raise2);
+    outline: 2px solid var(--accent-text);
+    outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mr-topbar__theme-icon,
+    .mr-account-menu {
+        animation: none !important;
+    }
+}

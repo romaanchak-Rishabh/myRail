@@ -1,93 +1,53 @@
-function Footer() {
+import { Link } from 'react-router-dom'
+import Logo from '../../brand/Logo'
+import './Footer.css'
+
+/**
+ * Calm footer matching home-page.md: logo, About, Privacy, GitHub.
+ *
+ * @param {object} props
+ * @param {() => void} props.onOpenAbout
+ * @param {() => void} props.onOpenPrivacy
+ */
+function Footer({ onOpenAbout, onOpenPrivacy }) {
     return (
-        <footer className="mr-footer">
-
-            <div className="mr-footer__content">
-
-                {/* Brand */}
-                <div className="mr-footer__brand">
-                    <div className="mr-footer__logo">
-                        myRail
-                    </div>
-
-                    <p className="mr-footer__tagline">
-                        Your journey. Live.
+        <footer className="mr-foot-shell">
+            <div className="mr-wrap mr-foot">
+                <div className="mr-foot__brand">
+                    <Link to="/" className="mr-logo" aria-label="myRail home">
+                        <Logo />
+                        <span>myRail</span>
+                    </Link>
+                    <p className="mr-foot__tagline">
+                        Your journey. Live. A calm companion for Indian train journeys.
                     </p>
                 </div>
 
-                {/* Navigation */}
-                <div className="mr-footer__section">
-                    <h2 className="mr-footer__heading">
-                        Navigation
-                    </h2>
-
-                    <ul className="mr-footer__links">
-                        <li>
-                            <button type="button">
-                                About
-                            </button>
-                        </li>
-
-                        <li>
-                            <button type="button">
-                                History
-                            </button>
-                        </li>
-
-                        <li>
-                            <button type="button">
-                                Profile
-                            </button>
-                        </li>
-                    </ul>
-                </div>
-
-                {/* Contact */}
-                <div className="mr-footer__section">
-                    <h2 className="mr-footer__heading">
-                        Connect
-                    </h2>
-
-                    <ul className="mr-footer__links">
-                        <li>
-                            <a href="mailto:your-email@example.com">
-                                Email
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#" target="_blank" rel="noreferrer">
-                                GitHub
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#" target="_blank" rel="noreferrer">
-                                LinkedIn
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#" target="_blank" rel="noreferrer">
-                                Portfolio
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-
+                <nav className="mr-foot__nav" aria-label="Footer">
+                    <button
+                        type="button"
+                        className="mr-foot__link"
+                        onClick={onOpenAbout}
+                    >
+                        About
+                    </button>
+                    <button
+                        type="button"
+                        className="mr-foot__link"
+                        onClick={onOpenPrivacy}
+                    >
+                        Privacy
+                    </button>
+                    <a
+                        href="https://github.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mr-foot__link"
+                    >
+                        GitHub
+                    </a>
+                </nav>
             </div>
-
-            {/* Bottom */}
-            <div className="mr-footer__bottom">
-                <span>
-                    © {new Date().getFullYear()} myRail
-                </span>
-
-                <span>
-                    Built for better journeys.
-                </span>
-            </div>
-
         </footer>
     )
 }

@@ -4,36 +4,72 @@
    ========================================================= */
 
 /* =========================
-   DARK THEME
+   NIGHT THEME (default)
    ========================= */
 
 :root,
 [data-theme="dark"] {
+    /* Signature myRail tokens */
+    --bg: #111416;
+    --raise: #191d20;
+    --raise2: #21262a;
+    --line: #2b3135;
+    --fg: #f1f0ea;
+    --mute: #99a1a6;
+    --sign: #f4c430;
+    --ink: #15140f;
+    --accent-text: #f4c430;
+    --late: #ff8a5c;
+    --ok: #6fce97;
+    --water: #4d7f99;
+    --shadow: 0 18px 50px rgb(0 0 0 / 0.45);
+    color-scheme: dark;
 
-    /* Colors */
-    --color-primary: #f59e0b;
-    --color-primary-hover: #fbbf24;
+    /* Type */
+    --f: "Anek Latin", system-ui, -apple-system, sans-serif;
+    --fh: "Anek Devanagari", "Anek Latin", system-ui, sans-serif;
 
-    --color-surface: #0f1115;
-    --color-surface-elevated: #171a21;
-    --color-surface-hover: #1e222b;
+    /* Spacing */
+    --s1: 4px;
+    --s2: 8px;
+    --s3: 12px;
+    --s4: 16px;
+    --s5: 24px;
+    --s6: 40px;
+    --s7: 64px;
 
-    --color-text-primary: #f5f5f5;
-    --color-text-secondary: #b4b8c2;
-    --color-text-muted: #777d89;
+    /* Radius */
+    --r: 10px;
+    --r-l: 18px;
 
-    --color-border: #292e38;
-    --color-border-hover: #3a414d;
+    /* Motion */
+    --out: cubic-bezier(0.23, 1, 0.32, 1);
+    --drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --pop: cubic-bezier(0.34, 1.45, 0.64, 1);
 
-    --color-success: #34d399;
-    --color-warning: #fbbf24;
-    --color-danger: #f87171;
-    --color-info: #60a5fa;
+    /* Legacy aliases (kept so existing shared/Journey styles stay consistent) */
+    --color-background: var(--bg);
+    --color-primary: var(--sign);
+    --color-primary-hover: #f7cf54;
+    --color-primary-dark: #c99c10;
+    --color-surface: var(--bg);
+    --color-surface-elevated: var(--raise);
+    --color-surface-hover: var(--raise2);
+    --color-text-primary: var(--fg);
+    --color-text-secondary: var(--mute);
+    --color-text-muted: var(--mute);
+    --color-border: var(--line);
+    --color-border-hover: #3d454a;
+    --color-success: var(--ok);
+    --color-warning: var(--sign);
+    --color-danger: var(--late);
+    --color-error: var(--late);
+    --color-info: var(--water);
+    --color-rail: var(--line);
+    --color-station: var(--sign);
+    --color-current: var(--ok);
 
-
-    /* Typography */
-    --font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-
+    --font-family: var(--f);
     --font-size-xs: 0.75rem;
     --font-size-sm: 0.875rem;
     --font-size-md: 1rem;
@@ -41,131 +77,64 @@
     --font-size-xl: 1.5rem;
     --font-size-2xl: 2rem;
 
+    --radius-sm: 6px;
+    --radius-md: var(--r);
+    --radius-lg: 14px;
+    --radius-xl: var(--r-l);
 
-    /* Radius */
-    --radius-sm: 0.375rem;
-    --radius-md: 0.625rem;
-    --radius-lg: 0.875rem;
-    --radius-xl: 1.25rem;
+    --shadow-sm: 0 2px 6px rgb(0 0 0 / 0.18);
+    --shadow-md: 0 8px 24px rgb(0 0 0 / 0.28);
+    --shadow-lg: var(--shadow);
 
+    --transition-fast: 160ms var(--out);
+    --transition-normal: 220ms var(--out);
+    --transition-slow: 380ms var(--drawer);
 
-    /* Shadows */
-    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.15);
-    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.2);
-    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.3);
+    /* --mr-* aliases */
+    --mr-color-bg: var(--bg);
+    --mr-color-bg-soft: var(--bg);
+    --mr-color-bg-elevated: var(--raise);
+    --mr-color-surface: var(--raise);
+    --mr-color-surface-hover: var(--raise2);
+    --mr-color-surface-elevated: var(--raise2);
+    --mr-color-surface-subtle: rgb(255 255 255 / 0.04);
+    --mr-color-border: var(--line);
+    --mr-color-border-strong: #3d454a;
+    --mr-color-border-subtle: rgb(255 255 255 / 0.05);
+    --mr-color-primary: var(--sign);
+    --mr-color-primary-hover: #f7cf54;
+    --mr-color-primary-active: #dfb01d;
+    --mr-color-primary-soft: color-mix(in srgb, var(--sign) 14%, transparent);
+    --mr-color-primary-glow: color-mix(in srgb, var(--sign) 22%, transparent);
+    --mr-color-accent: var(--water);
+    --mr-color-accent-soft: color-mix(in srgb, var(--water) 14%, transparent);
+    --mr-color-route: var(--sign);
+    --mr-color-route-soft: color-mix(in srgb, var(--sign) 15%, transparent);
+    --mr-color-current: var(--ok);
+    --mr-color-current-soft: color-mix(in srgb, var(--ok) 14%, transparent);
+    --mr-color-completed: var(--mute);
+    --mr-color-upcoming: var(--line);
+    --mr-color-success: var(--ok);
+    --mr-color-success-soft: color-mix(in srgb, var(--ok) 14%, transparent);
+    --mr-color-warning: var(--sign);
+    --mr-color-warning-soft: color-mix(in srgb, var(--sign) 14%, transparent);
+    --mr-color-danger: var(--late);
+    --mr-color-danger-soft: color-mix(in srgb, var(--late) 14%, transparent);
+    --mr-color-info: var(--water);
+    --mr-color-info-soft: color-mix(in srgb, var(--water) 14%, transparent);
+    --mr-color-text: var(--fg);
+    --mr-color-text-secondary: var(--mute);
+    --mr-color-text-muted: var(--mute);
+    --mr-color-text-subtle: var(--mute);
+    --mr-color-text-disabled: #5c656b;
 
+    --mr-font-sans: var(--f);
+    --mr-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
-    /* Motion */
-    --transition-fast: 150ms ease;
-    --transition-normal: 250ms ease;
-    --transition-slow: 400ms ease;
-}
-
-
-/* =========================
-   LIGHT THEME
-   ========================= */
-
-[data-theme="light"] {
-
-    /* Colors */
-    --color-primary: #7c3aed;
-    --color-primary-hover: #6d28d9;
-
-    --color-surface: #f8fafc;
-    --color-surface-elevated: #ffffff;
-    --color-surface-hover: #f1f5f9;
-
-    --color-text-primary: #111827;
-    --color-text-secondary: #4b5563;
-    --color-text-muted: #6b7280;
-
-    --color-border: #e2e8f0;
-    --color-border-hover: #cbd5e1;
-
-    --color-success: #059669;
-    --color-warning: #d97706;
-    --color-danger: #dc2626;
-    --color-info: #2563eb;
-}
-
-:root {
-    /* ---------------------------------------------------------
-       COLORS
-       --------------------------------------------------------- */
-
-    --mr-color-bg: #0b0f14;
-    --mr-color-bg-soft: #10161d;
-    --mr-color-bg-elevated: #151c24;
-
-    --mr-color-surface: #121820;
-    --mr-color-surface-hover: #18212b;
-    --mr-color-surface-elevated: #1b2530;
-    --mr-color-surface-subtle: rgba(255, 255, 255, 0.035);
-
-    --mr-color-border: rgba(255, 255, 255, 0.08);
-    --mr-color-border-strong: rgba(255, 255, 255, 0.13);
-    --mr-color-border-subtle: rgba(255, 255, 255, 0.05);
-
-    --mr-color-primary: #5ea7ff;
-    --mr-color-primary-hover: #75b3ff;
-    --mr-color-primary-active: #438fe8;
-    --mr-color-primary-soft: rgba(94, 167, 255, 0.12);
-    --mr-color-primary-glow: rgba(94, 167, 255, 0.22);
-
-    --mr-color-accent: #8b9cff;
-    --mr-color-accent-soft: rgba(139, 156, 255, 0.12);
-
-    --mr-color-route: #5ea7ff;
-    --mr-color-route-soft: rgba(94, 167, 255, 0.15);
-
-    --mr-color-current: #62d6a7;
-    --mr-color-current-soft: rgba(98, 214, 167, 0.13);
-
-    --mr-color-completed: #697582;
-    --mr-color-upcoming: #3c4652;
-
-    --mr-color-success: #62d6a7;
-    --mr-color-success-soft: rgba(98, 214, 167, 0.12);
-
-    --mr-color-warning: #f2bd6b;
-    --mr-color-warning-soft: rgba(242, 189, 107, 0.12);
-
-    --mr-color-danger: #f27d7d;
-    --mr-color-danger-soft: rgba(242, 125, 125, 0.12);
-
-    --mr-color-info: #69b7ff;
-    --mr-color-info-soft: rgba(105, 183, 255, 0.12);
-
-    --mr-color-text: #f2f5f8;
-    --mr-color-text-secondary: #b4bec9;
-    --mr-color-text-muted: #7f8b97;
-    --mr-color-text-subtle: #596571;
-    --mr-color-text-disabled: #414b55;
-
-    /* ---------------------------------------------------------
-       TYPOGRAPHY
-       --------------------------------------------------------- */
-
-    --mr-font-sans:
-        Inter,
-        ui-sans-serif,
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-
-    --mr-font-mono:
-        "SFMono-Regular",
-        Consolas,
-        "Liberation Mono",
-        monospace;
-
-    --mr-font-size-xs: 0.6875rem;
-    --mr-font-size-sm: 0.8125rem;
-    --mr-font-size-base: 0.9375rem;
-    --mr-font-size-lg: 1.0625rem;
+    --mr-font-size-xs: 0.75rem;
+    --mr-font-size-sm: 0.875rem;
+    --mr-font-size-base: 1rem;
+    --mr-font-size-lg: 1.125rem;
     --mr-font-size-xl: 1.25rem;
     --mr-font-size-2xl: 1.5rem;
     --mr-font-size-3xl: 1.875rem;
@@ -173,100 +142,116 @@
     --mr-font-size-5xl: 3rem;
 
     --mr-line-height-tight: 1.15;
-    --mr-line-height-normal: 1.5;
-    --mr-line-height-relaxed: 1.7;
+    --mr-line-height-normal: 1.45;
+    --mr-line-height-relaxed: 1.65;
 
     --mr-font-weight-normal: 400;
     --mr-font-weight-medium: 500;
-    --mr-font-weight-semibold: 600;
-    --mr-font-weight-bold: 700;
+    --mr-font-weight-semibold: 650;
+    --mr-font-weight-bold: 750;
 
-    /* ---------------------------------------------------------
-       SPACING
-       --------------------------------------------------------- */
+    --mr-space-1: var(--s1);
+    --mr-space-2: var(--s2);
+    --mr-space-3: var(--s3);
+    --mr-space-4: var(--s4);
+    --mr-space-5: var(--s5);
+    --mr-space-6: var(--s5);
+    --mr-space-8: var(--s6);
+    --mr-space-10: var(--s6);
+    --mr-space-12: 48px;
+    --mr-space-16: var(--s7);
+    --mr-space-20: 80px;
 
-    --mr-space-1: 0.25rem;
-    --mr-space-2: 0.5rem;
-    --mr-space-3: 0.75rem;
-    --mr-space-4: 1rem;
-    --mr-space-5: 1.25rem;
-    --mr-space-6: 1.5rem;
-    --mr-space-8: 2rem;
-    --mr-space-10: 2.5rem;
-    --mr-space-12: 3rem;
-    --mr-space-16: 4rem;
-    --mr-space-20: 5rem;
-
-    /* ---------------------------------------------------------
-       RADIUS
-       --------------------------------------------------------- */
-
-    --mr-radius-xs: 0.375rem;
-    --mr-radius-sm: 0.5rem;
-    --mr-radius-md: 0.75rem;
-    --mr-radius-lg: 1rem;
-    --mr-radius-xl: 1.25rem;
-    --mr-radius-2xl: 1.5rem;
-    --mr-radius-3xl: 2rem;
+    --mr-radius-xs: 6px;
+    --mr-radius-sm: 8px;
+    --mr-radius-md: var(--r);
+    --mr-radius-lg: 14px;
+    --mr-radius-xl: var(--r-l);
+    --mr-radius-2xl: 22px;
+    --mr-radius-3xl: 28px;
     --mr-radius-full: 9999px;
 
-    /* ---------------------------------------------------------
-    --mr-border-width: 1px;
-       BORDERS & SHADOWS
-       --------------------------------------------------------- */
-
-
-    --mr-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.18);
-    --mr-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.22);
-    --mr-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.28);
-    --mr-shadow-glow: 0 0 32px rgba(94, 167, 255, 0.08);
-
-    /* ---------------------------------------------------------
-       MOTION
-       --------------------------------------------------------- */
+    --mr-shadow-sm: var(--shadow-sm);
+    --mr-shadow-md: var(--shadow-md);
+    --mr-shadow-lg: var(--shadow);
+    --mr-shadow-glow: 0 0 28px color-mix(in srgb, var(--sign) 10%, transparent);
 
     --mr-duration-instant: 0ms;
-    --mr-duration-fast: 120ms;
+    --mr-duration-fast: 160ms;
     --mr-duration-normal: 220ms;
     --mr-duration-slow: 380ms;
-    --mr-duration-page: 500ms;
+    --mr-duration-page: 280ms;
 
-    --mr-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
-    --mr-ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
-    --mr-ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --mr-ease-standard: var(--out);
+    --mr-ease-emphasized: var(--out);
+    --mr-ease-smooth: var(--drawer);
 
-    /* ---------------------------------------------------------
-       LAYOUT
-       --------------------------------------------------------- */
-
-    --mr-content-width: 1280px;
-    --mr-content-padding: 1.5rem;
-    --mr-header-height: 4.5rem;
-
-    /* ---------------------------------------------------------
-       Z-INDEX
-       --------------------------------------------------------- */
+    --mr-content-width: 1160px;
+    --mr-content-padding: 16px;
+    --mr-header-height: 72px;
 
     --mr-z-base: 1;
-    --mr-z-dropdown: 20;
+    --mr-z-dropdown: 25;
     --mr-z-sticky: 40;
     --mr-z-header: 50;
     --mr-z-overlay: 100;
     --mr-z-modal: 200;
     --mr-z-toast: 300;
 
-    /* ---------------------------------------------------------
-       MAP
-       --------------------------------------------------------- */
-
-    --mr-map-overlay: rgba(11, 15, 20, 0.78);
-    --mr-map-route-width: 4px;
+    --mr-map-overlay: rgb(17 20 22 / 0.85);
+    --mr-map-route-width: 3px;
     --mr-map-current-size: 12px;
+}
+
+/* =========================
+   DAY THEME
+   ========================= */
+
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+        --bg: #f5f5f2;
+        --raise: #ffffff;
+        --raise2: #eceee9;
+        --line: #d9dcd6;
+        --fg: #171a1c;
+        --mute: #5b6368;
+        --sign: #f4c430;
+        --ink: #15140f;
+        --accent-text: #7a5c00;
+        --late: #b8461a;
+        --ok: #1d7a47;
+        --water: #4f8aa8;
+        --shadow: 0 18px 50px rgb(20 25 30 / 0.16);
+        color-scheme: light;
+    }
+}
+
+[data-theme="light"] {
+    --bg: #f5f5f2;
+    --raise: #ffffff;
+    --raise2: #eceee9;
+    --line: #d9dcd6;
+    --fg: #171a1c;
+    --mute: #5b6368;
+    --sign: #f4c430;
+    --ink: #15140f;
+    --accent-text: #7a5c00;
+    --late: #b8461a;
+    --ok: #1d7a47;
+    --water: #4f8aa8;
+    --shadow: 0 18px 50px rgb(20 25 30 / 0.16);
+    color-scheme: light;
+
+    --color-border-hover: #b8bec0;
+    --mr-color-border-strong: #b8bec0;
+    --mr-color-surface-subtle: rgb(23 26 28 / 0.04);
+    --mr-color-border-subtle: rgb(23 26 28 / 0.06);
+    --mr-map-overlay: rgb(245 245 242 / 0.88);
 }
 
 @media (max-width: 768px) {
     :root {
-        --mr-content-padding: 1rem;
-        --mr-header-height: 4rem;
+        --mr-content-padding: 16px;
+        --mr-header-height: 64px;
     }
 }

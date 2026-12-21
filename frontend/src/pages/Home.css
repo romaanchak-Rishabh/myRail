@@ -1,368 +1,683 @@
-/* ========================================
-   Home
-======================================== */
+/* =========================================================
+   Home page — matches design/myRail-prototype.html
+   ========================================================= */
 
-.home {
-    min-height: calc(100vh - 140px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 56px 16px;
-    background:
-        radial-gradient(
-            circle at 50% 35%,
-            color-mix(in srgb, var(--color-primary) 8%, transparent),
-            transparent 45%
-        ),
-        var(--color-surface);
+.mr-home-view {
+    padding-bottom: var(--s7);
+    animation: mr-home-enter 280ms var(--out) both;
 }
 
-.home__hero {
+@keyframes mr-home-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+/* Stage + live rail network canvas */
+.mr-home-stage {
+    position: relative;
+    isolation: isolate;
+}
+
+.mr-home__net {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    top: 0;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.2;
+}
+
+@media (min-width: 860px) {
+    .mr-home__net {
+        opacity: 0.7;
+        -webkit-mask: linear-gradient(90deg, transparent 22%, #000 62%);
+        mask: linear-gradient(90deg, transparent 22%, #000 62%);
+    }
+}
+
+/* Hero */
+.mr-home-hero {
+    padding-block: clamp(28px, 8vh, 96px) var(--s7);
+}
+
+.mr-home-hero__inner {
+    max-width: 560px;
+}
+
+.mr-home-hero__title {
+    margin: 0;
+    color: var(--fg);
+    font: 750 clamp(46px, 11vw, 88px) / 0.94 var(--f);
+    font-stretch: 80%;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+.mr-home-hero__copy {
+    margin: var(--s4) 0 var(--s5);
+    color: var(--mute);
+    font-size: 18px;
+    line-height: 1.45;
+    max-width: 34ch;
+}
+
+/* Search combobox */
+.mr-search {
+    position: relative;
+}
+
+.mr-sbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--raise);
+    border: 1px solid var(--line);
+    border-radius: var(--r-l);
+    padding: 6px 6px 6px 16px;
+    position: relative;
+    transition: border-color 200ms var(--out);
+}
+
+.mr-sbox:focus-within {
+    border-color: var(--sign);
+}
+
+.mr-sbox__icon {
+    color: var(--mute);
+    flex: none;
+}
+
+.mr-sbox input {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: 0;
+    outline: 0;
+    color: var(--fg);
+    font: 400 17px/1.2 var(--f);
+    height: 48px;
+}
+
+.mr-sbox input::placeholder {
+    color: var(--mute);
+}
+
+.mr-sbox input:focus-visible {
+    outline: none;
+}
+
+.mr-sbox__submit {
+    flex: none;
+    min-height: 44px;
+    padding-inline: 18px;
+}
+
+.mr-sbox--shake {
+    animation: mr-sbox-shake 320ms var(--out);
+    border-color: var(--late);
+}
+
+@keyframes mr-sbox-shake {
+    20%,
+    60% {
+        transform: translateX(-6px);
+    }
+    40%,
+    80% {
+        transform: translateX(6px);
+    }
+}
+
+/* Border beam (CSS take on libraries.dev Border beam) */
+@property --mr-beam-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.mr-sbox--beam::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(
+        from var(--mr-beam-angle),
+        transparent 70%,
+        var(--sign),
+        transparent 98%
+    );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: mr-beam-spin 1.4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes mr-beam-spin {
+    to {
+        --mr-beam-angle: 360deg;
+    }
+}
+
+/* Suggestions popover */
+.mr-sug {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 8px);
+    background: var(--raise);
+    border: 1px solid var(--line);
+    border-radius: var(--r-l);
+    padding: 6px;
+    z-index: 25;
+    box-shadow: var(--shadow);
+    transform-origin: top center;
+    animation: mr-sug-drop 160ms var(--out);
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+@keyframes mr-sug-drop {
+    from {
+        opacity: 0;
+        transform: scale(0.97) translateY(-4px);
+    }
+}
+
+.mr-sug__opt {
+    display: flex;
+    gap: 14px;
+    align-items: center;
     width: 100%;
-    max-width: 760px;
+    text-align: left;
+    padding: 10px 12px;
+    border: 0;
+    background: transparent;
+    border-radius: var(--r);
+    min-height: 56px;
+    cursor: pointer;
+    color: var(--fg);
+}
+
+.mr-sug__opt[aria-selected="true"] {
+    background: var(--raise2);
+}
+
+.mr-sug__text {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
+    gap: 2px;
+}
+
+.mr-sug__text b {
+    font-weight: 650;
+    color: var(--fg);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mr-sug__text span {
+    font-size: 14px;
+    color: var(--mute);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mr-sug__empty {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mr-sug__empty b {
+    color: var(--fg);
+    font-weight: 650;
+}
+
+.mr-sug__empty span {
+    color: var(--mute);
+    font-size: 14px;
+}
+
+/* Date picker strip */
+.mr-dates {
+    border: 0;
+    margin: var(--s3) 0 0;
+    padding: 0;
+}
+
+.mr-dates__legend {
+    font-size: 13px;
+    color: var(--mute);
+    margin-bottom: 6px;
+    padding: 0;
+}
+
+.mr-dates__row {
+    display: flex;
+    gap: 6px;
+}
+
+.mr-dates__item {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+}
+
+.mr-dates__item input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+    margin: 0;
+}
+
+.mr-dates__chip {
+    display: grid;
+    justify-items: center;
+    padding: 7px 2px;
+    min-height: 52px;
+    align-content: center;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: var(--bg);
+    font-size: 12px;
+    color: var(--mute);
+    line-height: 1.2;
+    pointer-events: none;
+    transition:
+        background-color 200ms var(--out),
+        border-color 200ms var(--out),
+        color 200ms var(--out),
+        transform 160ms var(--out);
+}
+
+.mr-dates__top {
+    font-weight: 500;
+}
+
+.mr-dates__num {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--fg);
+}
+
+.mr-dates__item input:checked + .mr-dates__chip {
+    background: var(--sign);
+    border-color: var(--sign);
+    color: var(--ink);
+}
+
+.mr-dates__item input:checked + .mr-dates__chip .mr-dates__num {
+    color: var(--ink);
+}
+
+.mr-dates__item input:active + .mr-dates__chip {
+    transform: scale(0.96);
+}
+
+.mr-dates__item input:focus-visible + .mr-dates__chip {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+}
+
+@media (hover: hover) {
+    .mr-dates__item:hover input:not(:checked):not(:disabled) + .mr-dates__chip {
+        border-color: var(--mute);
+    }
+}
+
+.mr-dates:disabled {
+    opacity: 0.6;
+}
+
+.mr-home-error {
+    margin: var(--s3) 0 0;
+    color: var(--late);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.mr-home-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s5);
+    margin-top: var(--s3);
+}
+
+/* Recent & Saved lists */
+.mr-home-cols {
+    display: grid;
+    gap: var(--s7);
+}
+
+@media (min-width: 860px) {
+    .mr-home-cols {
+        grid-template-columns: 1.15fr 1fr;
+        gap: var(--s7);
+    }
+}
+
+.mr-home-sec-head {
+    display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    margin-bottom: var(--s3);
+    min-height: 44px;
+}
+
+.mr-h2 {
+    margin: 0;
+    font: 650 22px / 1.15 var(--f);
+    font-stretch: 90%;
+    letter-spacing: -0.005em;
+    color: var(--fg);
+}
+
+.mr-link--sm {
+    font-size: 14px;
+}
+
+.mr-line {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-top: 1px solid var(--line);
+    padding: 14px 0;
+    transition: transform 160ms var(--out);
+}
+
+.mr-line__go {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+}
+
+.mr-line__go:active:not(:disabled) {
+    transform: scale(0.985);
+}
+
+.mr-line__go:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.mr-line__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mr-line__name {
+    font-weight: 650;
+    color: var(--fg);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mr-line__route {
+    color: var(--mute);
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mr-line__meta {
+    color: var(--mute);
+    font-size: 14px;
+}
+
+.mr-tone--ok {
+    color: var(--ok);
+    font-weight: 600;
+}
+
+.mr-tone--late {
+    color: var(--late);
+    font-weight: 600;
+}
+
+.mr-tone--mute {
+    color: var(--mute);
+}
+
+.mr-star--on svg {
+    fill: var(--sign);
+    stroke: var(--sign);
+    animation: mr-star-pop 360ms var(--pop);
+}
+
+@keyframes mr-star-pop {
+    0% {
+        transform: scale(0.6);
+    }
+    100% {
+        transform: none;
+    }
+}
+
+.mr-empty {
+    border: 1px dashed var(--line);
+    border-radius: var(--r-l);
+    padding: var(--s5);
+    color: var(--mute);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mr-empty b {
+    color: var(--fg);
+    font-weight: 650;
+}
+
+.mr-empty span {
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+/* Vertical route demo section */
+.mr-home-demo {
+    display: grid;
+    gap: var(--s6);
+    align-items: center;
+    padding-top: var(--s7);
+}
+
+@media (min-width: 860px) {
+    .mr-home-demo {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.mr-mini-wrap {
+    position: relative;
+}
+
+.mr-mini {
+    list-style: none;
+    position: relative;
+    padding: 0 0 0 34px;
+    margin: 0;
+    display: grid;
+    gap: 34px;
+    font: 700 24px / 1.2 var(--f);
+    font-stretch: 80%;
+    color: var(--fg);
+}
+
+.mr-mini::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 14px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--line);
+}
+
+.mr-mini li {
+    position: relative;
+}
+
+.mr-mini li::before {
+    content: "";
+    position: absolute;
+    left: -31px;
+    top: 50%;
+    translate: 0 -50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--mute);
+}
+
+.mr-mini__rider {
+    position: absolute;
+    left: 3px;
+    width: 12px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--sign);
+    animation: mr-mini-ride 9s var(--drawer) infinite alternate;
+}
+
+@keyframes mr-mini-ride {
+    0%,
+    8% {
+        top: 6px;
+    }
+    92%,
+    100% {
+        top: calc(100% - 28px);
+    }
+}
+
+.mr-say {
+    display: grid;
+    gap: var(--s5);
+}
+
+.mr-say h3 {
+    margin: 0 0 4px;
+    font: 650 20px / 1.25 var(--f);
+    color: var(--fg);
+}
+
+.mr-say p {
+    margin: 0;
+    color: var(--mute);
+    max-width: 44ch;
+    line-height: 1.5;
+}
+
+/* Departure transition (railway moment #1) */
+.mr-depart-overlay {
+    min-height: 70vh;
+    display: grid;
+    align-content: center;
+}
+
+.mr-depart {
+    display: grid;
+    gap: var(--s3);
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
     text-align: center;
 }
 
-/* ========================================
-   Badge
-======================================== */
-
-.home__badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 12px;
-    margin-bottom: 24px;
-
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
-
-    background: var(--color-surface-elevated);
-    color: var(--color-text-secondary);
-
-    font-size: var(--font-size-sm);
-}
-
-/* ========================================
-   Hero
-======================================== */
-
-.home__title {
-    margin: 0;
-    color: var(--color-text-primary);
-
-    font-size: clamp(2.7rem, 12vw, 5rem);
-    line-height: 1;
-    letter-spacing: -0.045em;
-    font-weight: 700;
-}
-
-.home__title span {
-    color: var(--color-primary);
-}
-
-.home__description {
-    max-width: 560px;
-    margin: 20px 0 0;
-
-    color: var(--color-text-secondary);
-
-    font-size: var(--font-size-md);
-    line-height: 1.7;
-}
-
-/* ========================================
-   Search Form
-======================================== */
-
-.home__search {
-    width: 100%;
-    max-width: 620px;
-
+.mr-depart__ends {
     display: flex;
-    flex-direction: column;
-    gap: 14px;
-
-    margin-top: 32px;
-    padding: 16px;
-
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-
-    background: var(--color-surface-elevated);
-    box-shadow: var(--shadow-lg);
-
-    transition:
-        border-color var(--transition-normal),
-        box-shadow var(--transition-normal);
+    justify-content: space-between;
+    font: 800 30px / 1.1 var(--f);
+    font-stretch: 75%;
+    color: var(--fg);
 }
 
-.home__search:focus-within {
-    border-color: var(--color-primary);
-    box-shadow:
-        var(--shadow-lg),
-        0 0 0 3px color-mix(
-            in srgb,
-            var(--color-primary) 12%,
-            transparent
-        );
+.mr-depart__rails {
+    height: 26px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid var(--mute);
+    background: repeating-linear-gradient(
+            90deg,
+            var(--line) 0 5px,
+            transparent 5px 16px
+        )
+        bottom / 100% 8px no-repeat;
 }
 
-/* ========================================
-   Train Number Input
-======================================== */
-
-.home__input-wrapper {
-    width: 100%;
-    min-width: 0;
-    min-height: 50px;
-
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    padding: 0 14px;
-
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-
-    background: var(--color-surface);
-
-    transition: border-color var(--transition-fast);
+.mr-depart__rails svg {
+    position: absolute;
+    bottom: 4px;
+    width: 92px;
+    height: 18px;
+    animation: mr-depart-run 1.05s var(--drawer) both;
 }
 
-.home__input-wrapper:focus-within {
-    border-color: var(--color-primary);
-}
-
-.home__input-icon {
-    flex-shrink: 0;
-    color: var(--color-text-muted);
-}
-
-.home__input-wrapper input {
-    width: 100%;
-    min-width: 0;
-    min-height: 48px;
-
-    border: none;
-    outline: none;
-
-    background: transparent;
-    color: var(--color-text-primary);
-
-    font-family: inherit;
-    font-size: var(--font-size-md);
-}
-
-.home__input-wrapper input::placeholder {
-    color: var(--color-text-muted);
-}
-
-.home__input-wrapper input:disabled {
-    cursor: not-allowed;
-    opacity: 0.7;
-}
-
-/* ========================================
-   Journey Date
-======================================== */
-
-.home__date-field {
-    width: 100%;
-
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-
-    text-align: left;
-}
-
-.home__date-field label {
-    padding-left: 2px;
-
-    color: var(--color-text-secondary);
-
-    font-size: var(--font-size-sm);
-    font-weight: 500;
-}
-
-.home__date-field select {
-    width: 100%;
-    min-height: 50px;
-    padding: 0 14px;
-
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-
-    background: var(--color-surface);
-    color: var(--color-text-primary);
-
-    font-family: inherit;
-    font-size: var(--font-size-md);
-    font-weight: 500;
-
-    cursor: pointer;
-    outline: none;
-
-    transition:
-        border-color var(--transition-fast),
-        box-shadow var(--transition-fast);
-}
-
-.home__date-field select:hover {
-    border-color: var(--color-primary);
-}
-
-.home__date-field select:focus-visible {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px color-mix(
-        in srgb,
-        var(--color-primary) 15%,
-        transparent
-    );
-}
-
-.home__date-field select:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.home__date-field select option {
-    background: var(--color-surface-elevated);
-    color: var(--color-text-primary);
-}
-
-/* ========================================
-   Search Button
-======================================== */
-
-.home__search-button {
-    width: 100%;
-    min-height: 50px;
-    flex-shrink: 0;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-
-    padding: 0 22px;
-
-    border: none;
-    border-radius: var(--radius-lg);
-
-    background: var(--color-primary);
-    color: #111;
-
-    font-family: inherit;
-    font-size: var(--font-size-sm);
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition:
-        background-color var(--transition-fast),
-        transform var(--transition-fast),
-        opacity var(--transition-fast);
-}
-
-.home__search-button:hover:not(:disabled) {
-    background: var(--color-primary-hover);
-    transform: translateY(-1px);
-}
-
-.home__search-button:active:not(:disabled) {
-    transform: translateY(0);
-}
-
-.home__search-button:disabled {
-    cursor: not-allowed;
-    opacity: 0.7;
-}
-
-.home__error {
-    width: 100%;
-    margin: 0;
-    padding: 12px 14px;
-
-    border: 1px solid color-mix(
-        in srgb,
-        var(--color-error) 30%,
-        transparent
-    );
-    border-radius: var(--radius-lg);
-
-    background: color-mix(
-        in srgb,
-        var(--color-error) 8%,
-        transparent
-    );
-
-    color: var(--color-error);
-    font-size: var(--font-size-sm);
-    line-height: 1.5;
-    text-align: left;
-}
-
-/* ========================================
-   Loading Spinner
-======================================== */
-
-.home__spinner {
-    width: 16px;
-    height: 16px;
-
-    border: 2px solid currentColor;
-    border-right-color: transparent;
-    border-radius: 50%;
-
-    animation: home-spin 700ms linear infinite;
-}
-
-@keyframes home-spin {
+@keyframes mr-depart-run {
+    from {
+        left: -92px;
+    }
     to {
-        transform: rotate(360deg);
+        left: 100%;
     }
 }
 
-/* ========================================
-   Hint
-======================================== */
-
-.home__hint {
-    margin: 14px 0 0;
-
-    color: var(--color-text-muted);
-
-    font-size: var(--font-size-xs);
-    line-height: 1.6;
+.mr-depart__label {
+    margin: 0;
+    color: var(--mute);
+    font-size: 15px;
 }
 
-/* ========================================
-   Tablet and Desktop
-======================================== */
-
-@media (min-width: 640px) {
-    .home {
-        padding: 80px 24px;
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .mr-home-view,
+    .mr-sbox--beam::before,
+    .mr-sbox--shake,
+    .mr-sug,
+    .mr-star--on svg,
+    .mr-mini__rider,
+    .mr-depart__rails svg {
+        animation: none !important;
     }
 
-    .home__description {
-        margin-top: 24px;
-        font-size: var(--font-size-lg);
+    .mr-mini__rider {
+        top: 6px;
     }
 
-    .home__search {
-        padding: 18px;
-        gap: 16px;
-        margin-top: 42px;
-    }
-
-    .home__search-button {
-        min-height: 52px;
+    .mr-depart__rails svg {
+        left: calc(50% - 46px);
     }
 }

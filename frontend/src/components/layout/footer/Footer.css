@@ -1,0 +1,51 @@
+.mr-foot-shell {
+    margin-top: auto;
+    border-top: 1px solid var(--line);
+}
+
+.mr-foot {
+    padding-block: var(--s5) max(var(--s6), env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s4);
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mr-foot__brand {
+    display: grid;
+    gap: 4px;
+}
+
+.mr-foot__tagline {
+    margin: 0;
+    color: var(--mute);
+    font-size: 14px;
+}
+
+.mr-foot__nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s4);
+}
+
+.mr-foot__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--mute);
+    font: 500 14px/1 var(--f);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 160ms var(--out);
+}
+
+@media (hover: hover) {
+    .mr-foot__link:hover {
+        color: var(--fg);
+    }
+}
