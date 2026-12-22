@@ -1,0 +1,61 @@
+/* =========================================================
+   Track divider — a quiet railway rule between sections
+   ========================================================= */
+
+.mr-track {
+    position: relative;
+    height: 22px;
+    margin-block: var(--s6);
+    opacity: 0.9;
+}
+
+.mr-track__rails {
+    position: absolute;
+    inset: 0;
+    background-image:
+        /* top rail */
+        linear-gradient(var(--line), var(--line)),
+        /* bottom rail */
+        linear-gradient(var(--line), var(--line)),
+        /* sleepers */
+        repeating-linear-gradient(
+            90deg,
+            color-mix(in srgb, var(--line) 90%, transparent) 0 2px,
+            transparent 2px 26px
+        );
+    background-size:
+        100% 1.5px,
+        100% 1.5px,
+        100% 100%;
+    background-position:
+        0 4px,
+        0 16px,
+        0 0;
+    background-repeat: no-repeat;
+    -webkit-mask: linear-gradient(
+        90deg,
+        transparent,
+        #000 12%,
+        #000 88%,
+        transparent
+    );
+    mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.mr-track__signal {
+    position: absolute;
+    left: 12%;
+    top: 50%;
+    translate: 0 -50%;
+    width: 3px;
+    height: 12px;
+    border-radius: 2px;
+    background: var(--sign);
+    opacity: 0.85;
+}
+
+@media (max-width: 860px) {
+    .mr-track {
+        margin-block: var(--s5);
+    }
+}

@@ -106,6 +106,64 @@
     line-height: 1.4;
 }
 
+.mr-account-menu__who {
+    display: grid;
+    gap: 2px;
+    padding: 8px 12px 10px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+}
+
+.mr-account-menu__who-name {
+    font-weight: 650;
+    color: var(--fg);
+    font-size: 15px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mr-account-menu__who-mail {
+    color: var(--mute);
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mr-account-menu__sep {
+    height: 1px;
+    margin: 4px 6px;
+    background: var(--line);
+}
+
+.mr-account-menu__soon {
+    margin-left: auto;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mute);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 3px 6px;
+}
+
+.mr-account-menu__gmark {
+    flex: none;
+}
+
+.mr-account-menu__item.mr-account-menu__item--quiet {
+    color: var(--mute);
+    font-weight: 500;
+}
+
+@media (hover: hover) {
+    .mr-account-menu__item.mr-account-menu__item--quiet:hover {
+        color: var(--fg);
+    }
+}
+
 .mr-account-menu__item {
     display: flex;
     align-items: center;

@@ -115,18 +115,33 @@ function RailNetworkCanvas() {
 
             const root = document.documentElement
             const styles = getComputedStyle(root)
-            const isLight = root.getAttribute('data-theme') === 'light'
-            const muteColor = styles.getPropertyValue('--mute').trim() || '#99a1a6'
-            const trainColor =
-                styles
-                    .getPropertyValue(isLight ? '--accent-text' : '--sign')
-                    .trim() || '#f4c430'
+            const explicitTheme = root.getAttribute('data-theme')
+            const isLight =
+                explicitTheme === 'light' ||
+                (explicitTheme !== 'dark' &&
+                    window.matchMedia('(prefers-color-scheme: light)').matches)
+
+            const readToken = (name, fallback) =>
+                styles.getPropertyValue(name).trim() || fallback
+
+            // Day mode needs a darker, denser net to read against #f5f5f2.
+            const lineColor = isLight
+                ? readToken('--fg', '#171a1c')
+                : readToken('--mute', '#99a1a6')
+            const lineAlpha = isLight ? 0.24 : 0.35
+            const dotColor = isLight
+                ? readToken('--fg', '#171a1c')
+                : readToken('--mute', '#99a1a6')
+            const dotAlpha = isLight ? 0.62 : 0.8
+            const trainColor = isLight
+                ? readToken('--accent-text', '#7a5c00')
+                : readToken('--sign', '#f4c430')
 
             ctx.clearRect(0, 0, width, height)
 
             // Connecting lines
-            ctx.strokeStyle = muteColor
-            ctx.globalAlpha = 0.35
+            ctx.strokeStyle = lineColor
+            ctx.globalAlpha = lineAlpha
             ctx.lineWidth = 1
             ctx.beginPath()
             EDGES.forEach(([from, to]) => {
@@ -138,8 +153,8 @@ function RailNetworkCanvas() {
             ctx.stroke()
 
             // Station dots
-            ctx.fillStyle = muteColor
-            ctx.globalAlpha = 0.8
+            ctx.fillStyle = dotColor
+            ctx.globalAlpha = dotAlpha
             Object.keys(CITY).forEach((code) => {
                 const [x, y] = project(code)
                 ctx.beginPath()
@@ -150,7 +165,7 @@ function RailNetworkCanvas() {
             // Moving yellow segments
             ctx.strokeStyle = trainColor
             ctx.lineCap = 'round'
-            ctx.lineWidth = 3
+            ctx.lineWidth = isLight ? 2.5 : 3
             ctx.globalAlpha = 1
 
             trains.forEach((train) => {

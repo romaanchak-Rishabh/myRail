@@ -1,0 +1,134 @@
+/* =========================================================
+   Profile page — placeholder shell
+   ========================================================= */
+
+.mr-profile-page {
+    padding-block: var(--s7) var(--s6);
+}
+
+.mr-profile-page__inner {
+    max-width: 720px;
+}
+
+.mr-profile-page__intro {
+    display: grid;
+    gap: 6px;
+    margin-bottom: var(--s5);
+}
+
+.mr-profile-page__eyebrow {
+    margin: 0;
+    color: var(--mute);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.mr-profile-page__title {
+    margin: 0;
+    color: var(--fg);
+    font: 750 clamp(36px, 7vw, 56px) / 1 var(--f);
+    font-stretch: 82%;
+    letter-spacing: -0.01em;
+}
+
+.mr-profile-stub {
+    display: grid;
+    gap: var(--s4);
+}
+
+.mr-profile-stub__who {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+}
+
+.mr-profile-stub__avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--sign);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    font: 750 18px/1 var(--f);
+    flex: none;
+}
+
+.mr-profile-stub__who > div {
+    min-width: 0;
+}
+
+.mr-profile-stub__who b {
+    display: block;
+    font-weight: 650;
+    color: var(--fg);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mr-profile-stub__who span {
+    display: block;
+    color: var(--mute);
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mr-profile-stub__note {
+    margin: 0;
+    color: var(--mute);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.mr-profile-stub__list {
+    display: grid;
+    gap: var(--s2);
+}
+
+.mr-profile-stub__row {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    padding: var(--s3) var(--s4);
+    border: 1px dashed var(--line);
+    border-radius: var(--r);
+    color: var(--fg);
+}
+
+.mr-profile-stub__row > svg {
+    color: var(--mute);
+    flex: none;
+}
+
+.mr-profile-stub__row > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.mr-profile-stub__row b {
+    display: block;
+    font-weight: 650;
+    color: var(--fg);
+}
+
+.mr-profile-stub__row span {
+    color: var(--mute);
+    font-size: 13.5px;
+}
+
+.mr-profile-stub__badge {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mute);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 3px 7px;
+}

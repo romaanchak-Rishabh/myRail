@@ -13,9 +13,11 @@ import './Header.css'
  * @param {'light' | 'dark'} props.theme
  * @param {() => void} props.onToggleTheme
  * @param {() => void} props.onAddTicket
+ * @param {() => void} props.onOpenProfile
  */
-function Header({ theme, onToggleTheme, onAddTicket }) {
+function Header({ theme, onToggleTheme, onAddTicket, onOpenProfile }) {
     const [menuOpenForAuth, setMenuOpenForAuth] = useState(null)
+    const [failedPicture, setFailedPicture] = useState(null)
     const triggerRef = useRef(null)
 
     const { isAuthenticated, loginWithRedirect, logout, user } = useAuth0()
@@ -25,18 +27,7 @@ function Header({ theme, onToggleTheme, onAddTicket }) {
         loginWithRedirect({
             authorizationParams: {
                 connection: 'google-oauth2',
-            },
-            appState: {
-                returnTo: window.location.pathname + window.location.search,
-            },
-        })
-    }
-
-    const handleSignUp = () => {
-        loginWithRedirect({
-            authorizationParams: {
-                connection: 'google-oauth2',
-                screen_hint: 'signup',
+                scope: 'openid profile email',
             },
             appState: {
                 returnTo: window.location.pathname + window.location.search,
@@ -53,8 +44,11 @@ function Header({ theme, onToggleTheme, onAddTicket }) {
         })
     }
 
+    const displayName = user?.given_name || user?.name || 'Account'
     const initial = (user?.name || user?.email || 'T').charAt(0).toUpperCase()
     const isLight = theme === 'light'
+    const showPhoto =
+        Boolean(user?.picture) && failedPicture !== user?.picture
 
     return (
         <header className="mr-topbar-shell">
@@ -108,17 +102,23 @@ function Header({ theme, onToggleTheme, onAddTicket }) {
                         aria-expanded={menuOpen}
                         aria-label={
                             isAuthenticated
-                                ? `Account menu for ${user?.name || 'Traveller'}`
+                                ? `Account menu for ${displayName}`
                                 : 'Account'
                         }
                     >
                         {isAuthenticated ? (
                             <>
-                                {user?.picture ? (
+                                {showPhoto ? (
                                     <img
                                         src={user.picture}
                                         alt=""
+                                        width="28"
+                                        height="28"
+                                        referrerPolicy="no-referrer"
                                         className="mr-topbar__avatar mr-topbar__avatar--img"
+                                        onError={() =>
+                                            setFailedPicture(user.picture)
+                                        }
                                     />
                                 ) : (
                                     <span
@@ -129,7 +129,7 @@ function Header({ theme, onToggleTheme, onAddTicket }) {
                                     </span>
                                 )}
                                 <span className="mr-topbar__lbl mr-topbar__name">
-                                    {user?.given_name || user?.name || 'Account'}
+                                    {displayName}
                                 </span>
                             </>
                         ) : (
@@ -145,8 +145,8 @@ function Header({ theme, onToggleTheme, onAddTicket }) {
                             isAuthenticated={isAuthenticated}
                             user={user}
                             onSignIn={handleSignIn}
-                            onSignUp={handleSignUp}
                             onAddTicket={onAddTicket}
+                            onProfile={onOpenProfile}
                             onLogout={handleLogout}
                             onClose={() => setMenuOpenForAuth(null)}
                             triggerRef={triggerRef}

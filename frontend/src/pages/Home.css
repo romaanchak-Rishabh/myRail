@@ -3,6 +3,8 @@
    ========================================================= */
 
 .mr-home-view {
+    position: relative;
+    isolation: isolate;
     padding-bottom: var(--s7);
     animation: mr-home-enter 280ms var(--out) both;
 }
@@ -12,6 +14,140 @@
         opacity: 0;
         transform: translateY(8px);
     }
+}
+
+/* =========================================================
+   Ambient, cursor-reactive background wash
+   ========================================================= */
+
+.mr-ambient {
+    --bx: 50vw;
+    --by: 24vh;
+    --cx: 56vw;
+    --cy: 34vh;
+
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    translate: -50% 0;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            90% 60% at 82% 0%,
+            color-mix(in srgb, var(--sign) 9%, transparent),
+            transparent 64%
+        ),
+        radial-gradient(
+            75% 52% at 6% 16%,
+            color-mix(in srgb, var(--water) 8%, transparent),
+            transparent 70%
+        ),
+        radial-gradient(
+            110% 60% at 50% 100%,
+            color-mix(in srgb, var(--sign) 5%, transparent),
+            transparent 72%
+        );
+    -webkit-mask-image: linear-gradient(
+        180deg,
+        transparent 0,
+        #000 32px,
+        #000 calc(100% - 32px),
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        180deg,
+        transparent 0,
+        #000 32px,
+        #000 calc(100% - 32px),
+        transparent 100%
+    );
+}
+
+.mr-ambient__blob {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: min(68vmax, 1040px);
+    height: min(68vmax, 1040px);
+    border-radius: 50%;
+    translate: -50% -50%;
+    transform: translate3d(var(--bx), var(--by), 0);
+    will-change: transform;
+}
+
+.mr-ambient__blob--warm {
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--sign) 14%, transparent) 0%,
+        transparent 62%
+    );
+    opacity: 0.9;
+}
+
+.mr-ambient__blob--cool {
+    width: min(54vmax, 820px);
+    height: min(54vmax, 820px);
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--water) 12%, transparent) 0%,
+        transparent 64%
+    );
+    transform: translate3d(var(--cx), var(--cy), 0);
+    opacity: 0.8;
+}
+
+.mr-ambient__grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.45;
+    background-image:
+        radial-gradient(
+            circle at 18% 12%,
+            color-mix(in srgb, var(--fg) 3%, transparent) 0 1px,
+            transparent 1px
+        );
+    background-size: 5px 5px;
+    -webkit-mask: linear-gradient(180deg, #000, transparent 72%);
+    mask: linear-gradient(180deg, #000, transparent 72%);
+}
+
+[data-theme="light"] .mr-ambient {
+    background:
+        radial-gradient(
+            90% 60% at 82% 0%,
+            color-mix(in srgb, var(--sign) 18%, transparent),
+            transparent 62%
+        ),
+        radial-gradient(
+            75% 52% at 6% 16%,
+            color-mix(in srgb, var(--water) 11%, transparent),
+            transparent 68%
+        ),
+        radial-gradient(
+            110% 60% at 50% 100%,
+            color-mix(in srgb, var(--sign) 8%, transparent),
+            transparent 72%
+        );
+}
+
+[data-theme="light"] .mr-ambient__blob--warm {
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--sign) 24%, transparent) 0%,
+        transparent 60%
+    );
+}
+
+[data-theme="light"] .mr-ambient__blob--cool {
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--water) 16%, transparent) 0%,
+        transparent 62%
+    );
 }
 
 /* Stage + live rail network canvas */
@@ -38,6 +174,33 @@
         opacity: 0.7;
         -webkit-mask: linear-gradient(90deg, transparent 22%, #000 62%);
         mask: linear-gradient(90deg, transparent 22%, #000 62%);
+    }
+}
+
+/* Day mode needs a denser net to read against the paper background */
+[data-theme="light"] .mr-home__net {
+    opacity: 0.4;
+}
+
+@media (min-width: 860px) {
+    [data-theme="light"] .mr-home__net {
+        opacity: 0.62;
+        -webkit-mask: linear-gradient(90deg, transparent 8%, #000 42%);
+        mask: linear-gradient(90deg, transparent 8%, #000 42%);
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) .mr-home__net {
+        opacity: 0.4;
+    }
+
+    @media (min-width: 860px) {
+        :root:not([data-theme="dark"]) .mr-home__net {
+            opacity: 0.62;
+            -webkit-mask: linear-gradient(90deg, transparent 8%, #000 42%);
+            mask: linear-gradient(90deg, transparent 8%, #000 42%);
+        }
     }
 }
 
@@ -118,11 +281,6 @@
     padding-inline: 18px;
 }
 
-.mr-sbox--shake {
-    animation: mr-sbox-shake 320ms var(--out);
-    border-color: var(--late);
-}
-
 @keyframes mr-sbox-shake {
     20%,
     60% {
@@ -134,38 +292,18 @@
     }
 }
 
-/* Border beam (CSS take on libraries.dev Border beam) */
-@property --mr-beam-angle {
-    syntax: "<angle>";
-    initial-value: 0deg;
-    inherits: false;
+/* Border beam wrapper (libraries.dev BorderBeam) */
+.mr-search__beam {
+    border-radius: var(--r-l);
 }
 
-.mr-sbox--beam::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1.5px;
-    background: conic-gradient(
-        from var(--mr-beam-angle),
-        transparent 70%,
-        var(--sign),
-        transparent 98%
-    );
-    -webkit-mask:
-        linear-gradient(#000 0 0) content-box,
-        linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    animation: mr-beam-spin 1.4s linear infinite;
-    pointer-events: none;
+.mr-search__beam--shake {
+    animation: mr-sbox-shake 320ms var(--out);
+    --line: var(--late);
 }
 
-@keyframes mr-beam-spin {
-    to {
-        --mr-beam-angle: 360deg;
-    }
+.mr-search__beam:focus-within {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-text) 42%, transparent);
 }
 
 /* Suggestions popover */
@@ -509,13 +647,33 @@
 .mr-home-demo {
     display: grid;
     gap: var(--s6);
+    padding-top: var(--s6);
+}
+
+.mr-home-demo__intro {
+    display: grid;
+    gap: 6px;
+}
+
+.mr-eyebrow {
+    margin: 0;
+    color: var(--mute);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.mr-home-demo__grid {
+    display: grid;
+    gap: var(--s6);
     align-items: center;
-    padding-top: var(--s7);
 }
 
 @media (min-width: 860px) {
-    .mr-home-demo {
+    .mr-home-demo__grid {
         grid-template-columns: 1fr 1fr;
+        gap: var(--s7);
     }
 }
 
@@ -664,8 +822,7 @@
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
     .mr-home-view,
-    .mr-sbox--beam::before,
-    .mr-sbox--shake,
+    .mr-search__beam--shake,
     .mr-sug,
     .mr-star--on svg,
     .mr-mini__rider,

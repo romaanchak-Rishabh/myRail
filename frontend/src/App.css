@@ -1,0 +1,14 @@
+/* =========================================================
+   App-level shared pieces: sheet actions
+   ========================================================= */
+
+.mr-sheet-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+    margin-top: var(--s5);
+}
+
+.mr-sheet-actions .mr-btn {
+    flex: 1;
+}

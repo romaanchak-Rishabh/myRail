@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Outlet } from 'react-router-dom'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { Outlet, useNavigate } from 'react-router-dom'
 import { useAuth0 } from '@auth0/auth0-react'
 import { Toaster } from 'sonner'
 import Header from './components/layout/header/Header'
@@ -10,11 +9,11 @@ import { applyTheme, getInitialTheme, toggleTheme } from './utils/theme'
 import './App.css'
 
 const POST_LOGIN_INTENT_KEY = 'mr-post-login-intent'
-const queryClient = new QueryClient()
 
 function App() {
     const [theme, setTheme] = useState(getInitialTheme)
     const [activeSheet, setActiveSheet] = useState(null)
+    const navigate = useNavigate()
     const { isAuthenticated, isLoading, loginWithRedirect } = useAuth0()
 
     useEffect(() => {
@@ -23,7 +22,7 @@ function App() {
 
     // If user returned from Google sign-in after clicking "Add ticket", open the ticket sheet.
     useEffect(() => {
-        if (isLoading || !isAuthenticated) return
+        if (isLoading || !isAuthenticated) return undefined
         let timerId
         try {
             const intent = sessionStorage.getItem(POST_LOGIN_INTENT_KEY)
@@ -45,6 +44,10 @@ function App() {
         setActiveSheet(isAuthenticated ? 'ticket' : 'auth-ticket')
     }, [isAuthenticated])
 
+    const handleOpenProfile = useCallback(() => {
+        navigate('/profile')
+    }, [navigate])
+
     const handleContinueToGoogleForTicket = () => {
         try {
             sessionStorage.setItem(POST_LOGIN_INTENT_KEY, 'add-ticket')
@@ -54,6 +57,7 @@ function App() {
         loginWithRedirect({
             authorizationParams: {
                 connection: 'google-oauth2',
+                scope: 'openid profile email',
             },
             appState: {
                 returnTo: window.location.pathname + window.location.search,
@@ -65,15 +69,16 @@ function App() {
     const closeSheet = () => setActiveSheet(null)
 
     return (
-        <QueryClientProvider client={queryClient}>
+        <>
             <Header
                 theme={theme}
                 onToggleTheme={handleToggleTheme}
                 onAddTicket={handleAddTicket}
+                onOpenProfile={handleOpenProfile}
             />
 
             <main className="flex-1">
-                <Outlet context={{ onAddTicket: handleAddTicket }} />
+                <Outlet context={{ onAddTicket: handleAddTicket, theme }} />
             </main>
 
             <Footer
@@ -87,27 +92,15 @@ function App() {
                 onClose={closeSheet}
             >
                 <p>Sign in via Google to add tickets.</p>
-                <div
-                    style={{
-                        display: 'flex',
-                        gap: '12px',
-                        marginTop: '24px',
-                        flexWrap: 'wrap',
-                    }}
-                >
+                <div className="mr-sheet-actions">
                     <button
                         type="button"
                         className="mr-btn mr-btn--primary"
-                        style={{ flex: 1 }}
                         onClick={handleContinueToGoogleForTicket}
                     >
                         Sign in with Google
                     </button>
-                    <button
-                        type="button"
-                        className="mr-btn"
-                        onClick={closeSheet}
-                    >
+                    <button type="button" className="mr-btn" onClick={closeSheet}>
                         Cancel
                     </button>
                 </div>
@@ -123,11 +116,10 @@ function App() {
                     storage option is chosen, your upcoming journeys will appear
                     right above Recent journeys on the home page.
                 </p>
-                <div style={{ marginTop: '24px' }}>
+                <div className="mr-sheet-actions">
                     <button
                         type="button"
                         className="mr-btn mr-btn--primary"
-                        style={{ width: '100%' }}
                         onClick={closeSheet}
                     >
                         Got it
@@ -174,7 +166,7 @@ function App() {
                     },
                 }}
             />
-        </QueryClientProvider>
+        </>
     )
 }
 

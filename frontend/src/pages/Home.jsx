@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useOutletContext } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
+import { BorderBeam } from 'border-beam'
 import { ArrowRight, Search, Star } from 'lucide-react'
 import { toast } from 'sonner'
 import { trainQueryOptions, trainKeys } from '../query/queries/trainQueries'
@@ -15,8 +16,11 @@ import {
     toggleSavedTrain,
 } from '../utils/journeyStorage'
 import RailNetworkCanvas from '../components/home/RailNetworkCanvas'
+import AmbientBackdrop from '../components/home/AmbientBackdrop'
 import DateStrip from '../components/home/DateStrip'
 import DepartureOverlay from '../components/home/DepartureOverlay'
+import TrackDivider from '../components/ui/TrackDivider'
+import '../components/ui/TrackDivider.css'
 import './Home.css'
 
 const formatStationLabel = (raw) => {
@@ -56,6 +60,7 @@ function Home() {
 
     const navigate = useNavigate()
     const queryClient = useQueryClient()
+    const { theme = 'dark' } = useOutletContext() ?? {}
     const formRef = useRef(null)
     const inputRef = useRef(null)
     const shakeTimerRef = useRef(null)
@@ -348,6 +353,8 @@ function Home() {
 
     return (
         <div className="mr-wrap mr-home-view">
+            <AmbientBackdrop />
+
             {/* Hero with live rail network background */}
             <div className="mr-home-stage">
                 <RailNetworkCanvas />
@@ -373,55 +380,66 @@ function Home() {
                             autoComplete="off"
                             noValidate
                         >
-                            <div
-                                className={`mr-sbox${
-                                    loading ? ' mr-sbox--beam' : ''
-                                }${shaking ? ' mr-sbox--shake' : ''}`}
+                            <BorderBeam
+                                size="md"
+                                colorVariant="gold"
+                                theme={theme}
+                                active={loading}
+                                strength={0.85}
+                                brightness={1.15}
+                                saturation={1.1}
+                                duration={1.9}
+                                borderRadius={18}
+                                className={`mr-search__beam${
+                                    shaking ? ' mr-search__beam--shake' : ''
+                                }`}
                             >
-                                <Search
-                                    size={20}
-                                    strokeWidth={1.75}
-                                    className="mr-sbox__icon"
-                                    aria-hidden="true"
-                                />
+                                <div className="mr-sbox">
+                                    <Search
+                                        size={20}
+                                        strokeWidth={1.75}
+                                        className="mr-sbox__icon"
+                                        aria-hidden="true"
+                                    />
 
-                                <input
-                                    ref={inputRef}
-                                    id="mr-train-query"
-                                    type="text"
-                                    role="combobox"
-                                    aria-expanded={sugOpen}
-                                    aria-controls="mr-train-sug"
-                                    aria-activedescendant={
-                                        sugOpen && suggestions[safeActiveIndex]
-                                            ? `mr-sug-opt-${safeActiveIndex}`
-                                            : undefined
-                                    }
-                                    aria-autocomplete="list"
-                                    aria-label="Train number or name"
-                                    placeholder="Train number or name"
-                                    value={query}
-                                    disabled={loading}
-                                    onFocus={() => setSugOpen(true)}
-                                    onChange={(e) => {
-                                        setQuery(e.target.value)
-                                        setActiveIndex(0)
-                                        setError('')
-                                        setShaking(false)
-                                        setSugOpen(true)
-                                    }}
-                                    onKeyDown={handleInputKeyDown}
-                                />
+                                    <input
+                                        ref={inputRef}
+                                        id="mr-train-query"
+                                        type="text"
+                                        role="combobox"
+                                        aria-expanded={sugOpen}
+                                        aria-controls="mr-train-sug"
+                                        aria-activedescendant={
+                                            sugOpen && suggestions[safeActiveIndex]
+                                                ? `mr-sug-opt-${safeActiveIndex}`
+                                                : undefined
+                                        }
+                                        aria-autocomplete="list"
+                                        aria-label="Train number or name"
+                                        placeholder="Train number or name"
+                                        value={query}
+                                        disabled={loading}
+                                        onFocus={() => setSugOpen(true)}
+                                        onChange={(e) => {
+                                            setQuery(e.target.value)
+                                            setActiveIndex(0)
+                                            setError('')
+                                            setShaking(false)
+                                            setSugOpen(true)
+                                        }}
+                                        onKeyDown={handleInputKeyDown}
+                                    />
 
-                                <button
-                                    type="submit"
-                                    className="mr-btn mr-btn--primary mr-sbox__submit"
-                                    disabled={loading}
-                                    aria-label="Track train"
-                                >
-                                    {loading ? 'Finding…' : 'Track'}
-                                </button>
-                            </div>
+                                    <button
+                                        type="submit"
+                                        className="mr-btn mr-btn--primary mr-sbox__submit"
+                                        disabled={loading}
+                                        aria-label="Track train"
+                                    >
+                                        {loading ? 'Finding…' : 'Track'}
+                                    </button>
+                                </div>
+                            </BorderBeam>
 
                             {sugOpen && (
                                 <div
@@ -561,42 +579,53 @@ function Home() {
                 </section>
             </div>
 
+            <TrackDivider />
+
             {/* Short product explanation with vertical route and moving marker */}
             <section
                 className="mr-home-demo"
-                aria-label="What myRail shows"
+                aria-labelledby="mr-h-demo"
             >
-                <div className="mr-mini-wrap">
-                    <ul className="mr-mini">
-                        <li>Mumbai Central</li>
-                        <li>Surat</li>
-                        <li>Vadodara</li>
-                        <li>New Delhi</li>
-                    </ul>
-                    <span className="mr-mini__rider" aria-hidden="true" />
+                <div className="mr-home-demo__intro">
+                    <p className="mr-eyebrow">The journey, in three notes</p>
+                    <h2 id="mr-h-demo" className="mr-h2">
+                        What myRail shows you
+                    </h2>
                 </div>
 
-                <div className="mr-say">
-                    <div>
-                        <h3>Know where you are</h3>
-                        <p>
-                            A station board shows your last station, how late
-                            you are, and how far you&apos;ve come.
-                        </p>
+                <div className="mr-home-demo__grid">
+                    <div className="mr-mini-wrap">
+                        <ul className="mr-mini">
+                            <li>Mumbai Central</li>
+                            <li>Surat</li>
+                            <li>Vadodara</li>
+                            <li>New Delhi</li>
+                        </ul>
+                        <span className="mr-mini__rider" aria-hidden="true" />
                     </div>
-                    <div>
-                        <h3>Know what&apos;s ahead</h3>
-                        <p>
-                            The next stop, its platform, and the weather and air
-                            you&apos;ll step into.
-                        </p>
-                    </div>
-                    <div>
-                        <h3>Notice the journey</h3>
-                        <p>
-                            Rivers, ghats and cities, announced as you reach
-                            them.
-                        </p>
+
+                    <div className="mr-say">
+                        <div>
+                            <h3>Know where you are</h3>
+                            <p>
+                                A station board shows your last station, how late
+                                you are, and how far you&apos;ve come.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Know what&apos;s ahead</h3>
+                            <p>
+                                The next stop, its platform, and the weather and
+                                air you&apos;ll step into.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Notice the journey</h3>
+                            <p>
+                                Rivers, ghats and cities, announced as you reach
+                                them.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </section>
