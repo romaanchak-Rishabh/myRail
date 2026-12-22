@@ -39,12 +39,28 @@ function Footer({ onOpenAbout, onOpenPrivacy }) {
                         Privacy
                     </button>
                     <a
-                        href="https://github.com"
+                        href="https://github.com/romaanchak-Rishabh"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="mr-foot__link"
                     >
                         GitHub
+                    </a>
+                    <a
+                        href="https://www.linkedin.com/in/rishabhtater14/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mr-foot__link"
+                    >
+                        LinkedIn
+                    </a>
+                    <a
+                        href="https://romaanchak-rishabh.github.io/portfolio-react/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mr-foot__link"
+                    >
+                        Portfolio
                     </a>
                 </nav>
             </div>
